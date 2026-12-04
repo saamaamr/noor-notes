@@ -15,9 +15,19 @@ pub struct RichColorPalette {
 
 impl RichColorPalette {
     pub fn new(role: ColorRole) -> Self {
-        let (heading, reset_tooltip, custom_tooltip) = match role {
-            ColorRole::Foreground => ("Text color", "Automatic text color", "Custom text color"),
-            ColorRole::Highlight => ("Highlight", "No highlight", "Custom highlight color"),
+        let (heading, reset_label, reset_tooltip, custom_tooltip) = match role {
+            ColorRole::Foreground => (
+                "Text color",
+                "Automatic",
+                "Automatic text color",
+                "Custom text color",
+            ),
+            ColorRole::Highlight => (
+                "Highlight",
+                "None",
+                "No highlight",
+                "Custom highlight color",
+            ),
         };
 
         let widget = gtk::Box::new(gtk::Orientation::Vertical, 6);
@@ -38,10 +48,13 @@ impl RichColorPalette {
         choices.add_css_class("nn-color-choices");
 
         let reset = gtk::ToggleButton::builder()
-            .icon_name("edit-clear-symbolic")
             .tooltip_text(reset_tooltip)
             .focusable(true)
             .build();
+        let reset_content = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        reset_content.append(&gtk::Image::from_icon_name("edit-clear-symbolic"));
+        reset_content.append(&gtk::Label::new(Some(reset_label)));
+        reset.set_child(Some(&reset_content));
         reset.add_css_class("nn-color-button");
         reset.update_property(&[gtk::accessible::Property::Label(reset_tooltip)]);
         expose_toggle_checked(&reset);
