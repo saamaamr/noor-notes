@@ -124,10 +124,8 @@ impl AutosaveQueue {
                 Err(error) => SaveState::Failed(error.to_string()),
             };
             let succeeded = matches!(state, SaveState::Saved);
-            if succeeded {
-                if let Some(hook) = on_success {
-                    hook();
-                }
+            if succeeded && let Some(hook) = on_success {
+                hook();
             }
             if let Some(sender) = states.lock().expect("save state mutex poisoned").get(&id) {
                 sender.send_replace(state);
@@ -152,10 +150,9 @@ impl AutosaveQueue {
                 generation,
                 task: Some(task),
             },
-        ) {
-            if let Some(task) = previous.task.take() {
-                task.abort();
-            }
+        ) && let Some(task) = previous.task.take()
+        {
+            task.abort();
         }
     }
 

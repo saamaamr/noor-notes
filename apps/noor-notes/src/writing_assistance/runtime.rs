@@ -115,19 +115,17 @@ impl WritingAssistanceRuntime {
 
     pub async fn rebuild_if_stale(&self) -> Result<(), RuntimeError> {
         let corpus = self.inner.repository.prediction_corpus().await?;
-        if let Some(record) = self.inner.repository.load_prediction_model().await? {
-            if record.schema_version == MODEL_SCHEMA_VERSION
-                && record.corpus_watermark == corpus.watermark
-            {
-                if let Ok(model) = serde_json::from_str::<PredictionModel>(&record.model_json) {
-                    *self
-                        .inner
-                        .prediction
-                        .write()
-                        .expect("prediction model lock poisoned") = model;
-                    return Ok(());
-                }
-            }
+        if let Some(record) = self.inner.repository.load_prediction_model().await?
+            && record.schema_version == MODEL_SCHEMA_VERSION
+            && record.corpus_watermark == corpus.watermark
+            && let Ok(model) = serde_json::from_str::<PredictionModel>(&record.model_json)
+        {
+            *self
+                .inner
+                .prediction
+                .write()
+                .expect("prediction model lock poisoned") = model;
+            return Ok(());
         }
         self.rebuild_from_corpus(corpus.bodies, corpus.watermark)
             .await

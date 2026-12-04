@@ -168,10 +168,10 @@ impl StickyNoteWindow {
             let closed = closed.clone();
             let close_notified = close_notified.clone();
             window.connect_close_request(move |_| {
-                if !close_notified.replace(true) {
-                    if let Some(handler) = closed.borrow().as_ref() {
-                        handler();
-                    }
+                if !close_notified.replace(true)
+                    && let Some(handler) = closed.borrow().as_ref()
+                {
+                    handler();
                 }
                 gtk::glib::Propagation::Proceed
             });

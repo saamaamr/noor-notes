@@ -293,7 +293,10 @@ pub async fn run() -> anyhow::Result<gtk::glib::ExitCode> {
             );
         });
     }
-    Ok(app.run())
+    let exit_code = app.run();
+    // SQLCipher frees global state at process exit; await all SQLite workers first.
+    repository.close().await;
+    Ok(exit_code)
 }
 
 async fn window_controller() -> Arc<dyn WindowController> {
