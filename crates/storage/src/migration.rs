@@ -55,12 +55,21 @@ async fn migrate_plaintext(
     let expected: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM notes")
         .fetch_one(&legacy.pool)
         .await?;
-    let escaped_path = temporary.to_string_lossy().replace('\'', "''");
-    let export = format!(
-        "ATTACH DATABASE '{escaped_path}' AS encrypted KEY \"x'{}'\"; SELECT sqlcipher_export('encrypted'); DETACH DATABASE encrypted;",
-        key.hex()
-    );
-    sqlx::raw_sql(&export).execute(&legacy.pool).await?;
+    {
+        // An attached database belongs to a single SQLite connection.
+        let mut connection = legacy.pool.acquire().await?;
+        sqlx::query("ATTACH DATABASE ? AS encrypted KEY ?")
+            .bind(temporary.to_string_lossy().into_owned())
+            .bind(format!("x'{}'", key.hex()))
+            .execute(&mut *connection)
+            .await?;
+        sqlx::query("SELECT sqlcipher_export('encrypted')")
+            .execute(&mut *connection)
+            .await?;
+        sqlx::query("DETACH DATABASE encrypted")
+            .execute(&mut *connection)
+            .await?;
+    }
     legacy.close().await;
 
     let candidate = SqliteNoteRepository::open_encrypted(&temporary, key).await?;

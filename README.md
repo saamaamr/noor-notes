@@ -2,7 +2,7 @@
 
 Noor Notes is a privacy-first, offline-first GTK4/libadwaita notes application for Linux. It combines a fast sticky-note workflow with a modern library, focused rich/source editors, encrypted local storage, recovery-aware autosave, Linux packaging, and automated verification.
 
-**Source version:** v1.4.1 · [Stable Snap](https://snapcraft.io/noor-notes) · [Latest GitHub release](https://github.com/saamaamr/noor-notes/releases/latest) · **Platform:** Linux · **License:** GPL-3.0-or-later
+**Current release:** v1.4.2 · **Stable:** v1.4.1 · **GitHub release:** v1.1.1 · [Stable Snap](https://snapcraft.io/noor-notes) · [Latest GitHub release](https://github.com/saamaamr/noor-notes/releases/latest) · **Platform:** Linux · **License:** GPL-3.0-or-later
 
 ## Product overview
 
@@ -21,6 +21,10 @@ The retained reference gallery below shows the real v1.1.3 Dev build with synthe
 | ![Noor Notes compact sticky read-only window](docs/images/1.1.3/noor-notes-sticky-read-only.png) | ![Noor Notes editor using the Midnight appearance](docs/images/1.1.3/noor-notes-midnight.png) |
 
 ## Recent fixes
+
+### Version 1.4.2
+
+Updated the encrypted SQLite storage engine and ZIP-based DOCX export dependencies. Compatibility checks use an encrypted note and a DOCX archive written by Noor Notes 1.4.1.
 
 ### Version 1.4.1
 
@@ -131,10 +135,10 @@ See the [Noor Notes Snap Store listing](https://snapcraft.io/noor-notes) for the
 
 ### Release packages
 
-Download `noor-notes_1.4.1_amd64.snap` or `noor-notes.flatpak` from the [v1.4.1 release](https://github.com/saamaamr/noor-notes/releases/tag/v1.4.1), verify it as described below, then install one package.
+Download `noor-notes_1.1.1_amd64.snap` or `noor-notes.flatpak` from the [v1.1.1 release](https://github.com/saamaamr/noor-notes/releases/tag/v1.1.1), verify it as described below, then install one package.
 
 ```bash
-sudo snap install --dangerous ./noor-notes_1.4.1_amd64.snap
+sudo snap install --dangerous ./noor-notes_1.1.1_amd64.snap
 ```
 
 On Ubuntu or another APT-based system, install Flatpak and add a runtime remote before installing the Flatpak bundle:
@@ -167,8 +171,8 @@ From an existing checkout with dependencies already available, rebuild and reins
 To download every published asset from a terminal:
 
 ```bash
-release=https://github.com/saamaamr/noor-notes/releases/download/v1.4.1
-curl -LO "$release/noor-notes_1.4.1_amd64.snap"
+release=https://github.com/saamaamr/noor-notes/releases/download/v1.1.1
+curl -LO "$release/noor-notes_1.1.1_amd64.snap"
 curl -LO "$release/noor-notes.flatpak"
 curl -LO "$release/SHA256SUMS.txt"
 sha256sum -c SHA256SUMS.txt
@@ -337,7 +341,7 @@ bash tests/e2e/two_device_sync.sh
 
 ## Release automation and Store status
 
-Version tags build Snap and Flatpak artifacts in GitHub Actions. The `v1.4.1` tag creates the GitHub release with `noor-notes_1.4.1_amd64.snap`, `noor-notes.flatpak`, and `SHA256SUMS.txt` after the security gate passes. The exact validated tag Snap is published to `latest/edge` as soon as its independent artifact gates pass, installed back from the Store for a smoke test, and promoted without rebuilding to `latest/stable`; an unrelated Flatpak CDN outage cannot block that Snap hotfix path.
+Version tags build Snap and Flatpak artifacts in GitHub Actions. The `v1.1.1` tag creates the GitHub release with `noor-notes_1.1.1_amd64.snap`, `noor-notes.flatpak`, and `SHA256SUMS.txt` after the security gate passes. The exact validated tag Snap is published to `latest/edge` as soon as its independent artifact gates pass, installed back from the Store for a smoke test, and promoted without rebuilding to `latest/stable`; an unrelated Flatpak CDN outage cannot block that Snap hotfix path.
 
 Every Monday at 12:00 Bangladesh time, the Snap cadence workflow publishes a new `main` revision to `latest/edge` only when the source commit changed. Each scheduled or manual edge publication reads the current Store edge version and increments its patch component, for example `1.0.0` to `1.0.1` and then `1.0.2`.
 

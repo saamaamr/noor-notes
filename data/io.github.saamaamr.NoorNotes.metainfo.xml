@@ -36,9 +36,11 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="1.4.1" date="2026-12-04" type="stable">
-      <description><p>Recover from an empty search, replace the current match with Enter, and identify theme and color controls more easily.</p></description>
+    <release version="1.4.2" date="2026-12-05" type="stable">
+      <description><p>Updates dependencies used for encrypted notes and document export.</p></description>
     </release>
+    <release version="1.4.1" date="2026-12-04" type="stable">
+      <description><p>Recover from an empty search, replace the current match with Enter, and identify theme and color controls more easily.</p></description></release>
     <release version="1.1.5" date="2026-09-06" type="stable">
       <description>
         <p>Fixes missing Google and email account configuration in the official Snap. Adds installed-package checks that prevent publishing a build with account login disabled by missing configuration. Local notes remain available without sign-in.</p>

@@ -181,9 +181,27 @@ if not any(
 
 lock = tomllib.loads(cargo_lock_path.read_text(encoding="utf-8"))
 registry_packages = {}
+docx_url = "https://github.com/bokuweb/docx-rs"
+docx_pin = tomllib.loads((cargo_lock_path.parent / "Cargo.toml").read_text())["workspace"]["dependencies"]["docx-rs"]["rev"]
+docx_source = f"git+{docx_url}?rev={docx_pin}#{docx_pin}"
+docx_packages = [pkg for pkg in lock["package"] if pkg.get("source") == docx_source]
+if len(docx_packages) != 1 or docx_packages[0]["name"] != "docx-rs":
+    raise SystemExit("Expected one immutable upstream DOCX source in Cargo.lock")
+docx_inputs = [
+    {"type": "git", "url": docx_url, "commit": docx_pin, "dest": "cargo/upstream-docx"},
+    {"type": "shell", "commands": ["cp -a cargo/upstream-docx/docx-core cargo/vendor/docx-rs"]},
+    {"type": "inline", "contents": '{"files":{},"package":null}', "dest": "cargo/vendor/docx-rs", "dest-filename": ".cargo-checksum.json"},
+]
+for expected in docx_inputs:
+    if cargo_sources.count(expected) != 1:
+        raise SystemExit(f"Missing pinned DOCX vendoring step: {expected}")
+    cargo_sources.remove(expected)
+config = next(s for s in cargo_sources if s.get("dest-filename") == "config")
+docx_config = tomllib.loads(config["contents"])["source"]["docx-upstream"]
+require_equal("DOCX source replacement", docx_config, {"git": docx_url, "rev": docx_pin, "replace-with": "vendored-sources"})
 for package in lock.get("package", []):
     source = package.get("source")
-    if source is None:
+    if source is None or source == docx_source:
         continue
     if not source.startswith("registry+"):
         raise SystemExit(f"Cargo.lock has unsupported non-registry source: {source}")

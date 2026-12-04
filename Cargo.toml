@@ -5,7 +5,7 @@ members = ["apps/noor-notes", "crates/*"]
 [workspace.package]
 edition = "2024"
 license = "GPL-3.0-or-later"
-rust-version = "1.85"
+rust-version = "1.94"
 
 [workspace.dependencies]
 anyhow = "1"
@@ -13,7 +13,7 @@ argon2 = "0.5"
 base64 = "0.22"
 chacha20poly1305 = "0.10"
 data-encoding = "2"
-docx-rs = { version = "=0.4.18", default-features = false }
+docx-rs = { git = "https://github.com/bokuweb/docx-rs", rev = "3b959fa73e6ea78a3c96ab50416407b2c3b8fa7a", default-features = false }
 async-trait = "0.1"
 chrono = { version = "0.4", features = ["serde"] }
 cairo = { package = "cairo-rs", version = "0.21", features = ["pdf"] }
@@ -26,7 +26,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 rand = "0.8"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
-sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "sqlite", "chrono", "uuid"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "sqlite", "chrono", "uuid"] }
 sha2 = "0.10"
 tempfile = "3"
 thiserror = "2"
@@ -34,13 +34,13 @@ tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-threa
 uuid = { version = "1", features = ["v4", "serde"] }
 zeroize = "1"
 oo7 = { version = "0.5", default-features = false, features = ["tokio", "native_crypto"] }
-libsqlite3-sys = { version = "0.30.1", features = ["bundled-sqlcipher-vendored-openssl"] }
+libsqlite3-sys = { version = "0.40", features = ["bundled-sqlcipher-vendored-openssl"] }
 libspelling = "=0.4.1"
 harper-core = { version = "=0.50.0", default-features = false, features = ["concurrent"] }
 x11rb = "0.13"
 wiremock = "=0.6.4"
 zbus = { version = "5", default-features = false, features = ["tokio"] }
-url = "2"
+url = "2.5.9"
 unicode-segmentation = "1.12"
 
 [profile.release]
