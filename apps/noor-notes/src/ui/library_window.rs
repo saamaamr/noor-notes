@@ -170,6 +170,15 @@ impl MainWindow {
 
         let sidebar = LibrarySidebar::new();
         let empty = EmptyState::new();
+        {
+            let search = search.clone();
+            let search_bar = search_bar.clone();
+            empty.clear_search.connect_clicked(move |_| {
+                search_bar.set_search_mode(true);
+                search.set_text("");
+                search.grab_focus();
+            });
+        }
         let action_holder = Rc::new(RefCell::new(None::<CardActionHandler>));
         let action_proxy: CardActionHandler = {
             let action_holder = action_holder.clone();

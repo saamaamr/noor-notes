@@ -5,6 +5,7 @@ use crate::library::LibrarySection;
 #[derive(Clone)]
 pub struct EmptyState {
     pub widget: gtk::Box,
+    pub clear_search: gtk::Button,
     icon: gtk::Image,
     title: gtk::Label,
     description: gtk::Label,
@@ -29,8 +30,13 @@ impl EmptyState {
         description.set_justify(gtk::Justification::Center);
         description.set_max_width_chars(42);
         widget.append(&description);
+        let clear_search = gtk::Button::with_label("Clear search");
+        clear_search.set_halign(gtk::Align::Center);
+        clear_search.set_visible(false);
+        widget.append(&clear_search);
         Self {
             widget,
+            clear_search,
             icon,
             title,
             description,
@@ -38,6 +44,7 @@ impl EmptyState {
     }
 
     pub fn update(&self, section: LibrarySection, searching: bool) {
+        self.clear_search.set_visible(searching);
         if searching {
             self.icon.set_icon_name(Some("system-search-symbolic"));
             self.title.set_text("No notes found");

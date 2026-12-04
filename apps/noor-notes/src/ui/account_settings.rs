@@ -1120,9 +1120,14 @@ fn connect_sign_up(controls: &AccountControls, controller: AccountController) {
                     Some(session) => show_signed_in(&controls, session),
                     None => {
                         set_busy(&controls, false);
+                        let confirmation_email = if outcome.user.email.trim().is_empty() {
+                            &email
+                        } else {
+                            &outcome.user.email
+                        };
                         controls.status.set_text(&format!(
                             "Confirmation sent to {} · Verify the email, then sign in",
-                            outcome.user.email
+                            confirmation_email
                         ));
                     }
                 },

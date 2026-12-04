@@ -33,6 +33,10 @@ impl FindReplacePanel {
         let match_case = gtk::CheckButton::with_label("Match case");
         let whole_word = gtk::CheckButton::with_label("Whole word");
         let replace = gtk::Button::with_label("Replace");
+        replace_entry.connect_activate({
+            let replace = replace.clone();
+            move |_| replace.emit_clicked()
+        });
         let replace_all = gtk::Button::with_label("Replace All");
         let close = icon_button("window-close-symbolic", "Close find and replace (Escape)");
         let previous = icon_button("go-up-symbolic", "Previous match");

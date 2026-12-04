@@ -61,6 +61,7 @@ impl AppearanceSettings {
             preview.add_css_class(swatch);
             row.add_prefix(&preview);
             let check = gtk::CheckButton::new();
+            check.update_property(&[gtk::accessible::Property::Label(title)]);
             if let Some(group) = previous.as_ref() {
                 check.set_group(Some(group));
             }
