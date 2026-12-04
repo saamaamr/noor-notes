@@ -32,15 +32,23 @@ jobs:
           sed -i "s/^        commit: [0-9a-f]\{40\}$/        commit: ${release_commit}/" packaging/flatpak/io.github.saamaamr.NoorNotes.yml
           grep -Fq "        commit: ${release_commit}" packaging/flatpak/io.github.saamaamr.NoorNotes.yml
 
-      - name: Install tagged runtime's Rust extension
+      - name: Use the verified release Rust toolchain inside the offline Flatpak build
         run: |
-          for attempt in 1 2 3; do
-            if flatpak install --system --noninteractive --no-static-deltas flathub org.freedesktop.Sdk.Extension.rust-stable//25.08; then
-              exit 0
-            fi
-            sleep 10
-          done
-          exit 1
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import yaml
+          path = Path("packaging/flatpak/io.github.saamaamr.NoorNotes.yml")
+          manifest = yaml.safe_load(path.read_text())
+          snap = yaml.safe_load(Path("snapcraft.yaml").read_text())
+          rust = snap["parts"]["rust-deps"]
+          assert manifest.pop("sdk-extensions") == ["org.freedesktop.Sdk.Extension.rust-stable"]
+          app = next(module for module in manifest["modules"] if module["name"] == "noor-notes")
+          prefix = "/run/build/noor-notes/release-rust"
+          app["build-options"]["append-path"] = prefix + "/bin"
+          app["build-commands"].insert(0, f'./rust-source/install.sh --prefix={prefix} --components=rustc,cargo,rust-std-x86_64-unknown-linux-gnu --disable-ldconfig')
+          app["sources"].append({"type": "archive", "url": rust["source"], "sha256": rust["source-checksum"].removeprefix("sha256/"), "dest": "rust-source"})
+          path.write_text(yaml.safe_dump(manifest, sort_keys=False))
+          PYTHON
 
       - name: Build Flatpak bundle
         uses: flatpak/flatpak-github-actions/flatpak-builder@401fe28a8384095fc1531b9d320b292f0ee45adb # v6.7
