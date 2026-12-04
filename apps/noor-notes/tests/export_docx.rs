@@ -79,3 +79,21 @@ fn archive_text(archive: &mut ZipArchive<Cursor<&Vec<u8>>>, path: &str) -> Strin
         .unwrap();
     contents
 }
+
+// This ZIP-based DOCX was exported by the v1.4.1 application.
+#[test]
+fn opens_v141_docx_archive_and_reads_its_rich_note() {
+    let mut archive = ZipArchive::new(Cursor::new(include_bytes!(
+        "fixtures/v1.4.1-rich-note.docx"
+    )))
+    .unwrap();
+    let mut xml = String::new();
+    archive
+        .by_name("word/document.xml")
+        .unwrap()
+        .read_to_string(&mut xml)
+        .unwrap();
+    assert!(xml.contains("নূর পরিকল্পনা"));
+    assert!(xml.contains("গুরুত্বপূর্ণ"));
+    assert!(xml.contains("<w:numPr>"));
+}

@@ -1,12 +1,23 @@
 [advisories]
 yanked = "deny"
 ignore = [
+    # Board-approved scoped exceptions for the 1.4.2 release.
+    { id = "RUSTSEC-2026-0543", reason = "Board-approved 1.4.2 exception for an unmaintained transitive dependency; no compatible maintained upgrade available." },
+    { id = "RUSTSEC-2026-0371", reason = "Board-approved 1.4.2 exception for an unmaintained transitive dependency; no compatible maintained upgrade available." },
+    { id = "RUSTSEC-2026-0370", reason = "Board-approved 1.4.2 exception for an unmaintained transitive dependency; no compatible maintained upgrade available." },
+    { id = "RUSTSEC-2026-0372", reason = "Board-approved 1.4.2 exception for an unmaintained transitive dependency; no compatible maintained upgrade available." },
+
     { id = "RUSTSEC-2024-0436", reason = "Harper 0.50 uses paste only as a compile-time macro; no maintained Rust-1.85-compatible Harper release is available." },
 ]
 [licenses]
 confidence-threshold = 0.93
 allow = ["Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause", "CDLA-Permissive-2.0", "GPL-3.0-or-later", "ISC", "MIT", "MPL-2.0", "Unicode-3.0", "Zlib"]
+[[licenses.exceptions]]
+name = "sqlcipher-src"
+allow = ["blessing", "WTFPL"]
+
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
+allow-git = ["https://github.com/bokuweb/docx-rs"]
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]

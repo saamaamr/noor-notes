@@ -296,18 +296,17 @@ impl CloudSyncController {
             );
             cycle = worker.run_cycle(cycle.cursor, device_id, Utc::now()).await;
         }
-        if cycle.cursor != cursor {
-            if let Err(error) = self
+        if cycle.cursor != cursor
+            && let Err(error) = self
                 .store_cursor(&active_session.user.id, cycle.cursor)
                 .await
-            {
-                let mut runtime = self.runtime.lock().await;
-                if runtime.state == CloudSyncState::Running {
-                    runtime.session = Some(active_session);
-                    runtime.state = CloudSyncState::Error;
-                }
-                return Err(error);
+        {
+            let mut runtime = self.runtime.lock().await;
+            if runtime.state == CloudSyncState::Running {
+                runtime.session = Some(active_session);
+                runtime.state = CloudSyncState::Error;
             }
+            return Err(error);
         }
         let mut runtime = self.runtime.lock().await;
         runtime.session = Some(active_session);

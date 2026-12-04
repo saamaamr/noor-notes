@@ -60,11 +60,11 @@ impl NoteCollection {
             });
         }
         factory.connect_unbind(|_, object| {
-            if let Some(item) = object.downcast_ref::<gtk::ListItem>() {
-                if let Some(container) = item.child().and_downcast::<gtk::Box>() {
-                    while let Some(child) = container.first_child() {
-                        container.remove(&child);
-                    }
+            if let Some(item) = object.downcast_ref::<gtk::ListItem>()
+                && let Some(container) = item.child().and_downcast::<gtk::Box>()
+            {
+                while let Some(child) = container.first_child() {
+                    container.remove(&child);
                 }
             }
         });

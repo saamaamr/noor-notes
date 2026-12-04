@@ -42,6 +42,7 @@ async fn corpus_contains_only_active_and_archived_bodies() {
     assert!(!joined.contains("secret active title"));
     assert!(!joined.contains("secret-active-tag"));
     assert_eq!(corpus.watermark.len(), 64);
+    repository.close().await;
 }
 
 #[tokio::test]
@@ -84,6 +85,7 @@ async fn prediction_record_round_trips_and_malformed_json_is_ignored() {
         .await
         .unwrap();
     assert_eq!(repository.load_prediction_model().await.unwrap(), None);
+    repository.close().await;
 }
 
 #[tokio::test]
@@ -115,4 +117,5 @@ async fn lifecycle_changes_the_corpus_watermark() {
     let deleted = repository.prediction_corpus().await.unwrap();
     assert!(deleted.bodies.is_empty());
     assert_ne!(restored.watermark, deleted.watermark);
+    repository.close().await;
 }

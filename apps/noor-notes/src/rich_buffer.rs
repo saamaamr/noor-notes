@@ -572,11 +572,12 @@ fn reset_history(buffer: &gtk::TextBuffer, history: &mut RichHistory) {
 
 fn record_history(buffer: &gtk::TextBuffer, history: &mut RichHistory) {
     let snapshot = history_snapshot(buffer);
-    if let Some(current) = history.snapshots.get_mut(history.position) {
-        if current.content == snapshot.content && current.document == snapshot.document {
-            current.range = snapshot.range;
-            return;
-        }
+    if let Some(current) = history.snapshots.get_mut(history.position)
+        && current.content == snapshot.content
+        && current.document == snapshot.document
+    {
+        current.range = snapshot.range;
+        return;
     }
     history.snapshots.truncate(history.position + 1);
     history.snapshots.push(snapshot);
@@ -688,12 +689,12 @@ fn replace_line_marker(buffer: &gtk::TextBuffer, line: i32, kind: Option<ListKin
     let Some(mut start) = buffer.iter_at_line(line) else {
         return;
     };
-    if let Some(text) = line_text(buffer, line) {
-        if let Some((_, marker_len, _)) = list_marker(&text) {
-            let mut marker_end = start;
-            marker_end.forward_chars(text[..marker_len].chars().count() as i32);
-            buffer.delete(&mut start, &mut marker_end);
-        }
+    if let Some(text) = line_text(buffer, line)
+        && let Some((_, marker_len, _)) = list_marker(&text)
+    {
+        let mut marker_end = start;
+        marker_end.forward_chars(text[..marker_len].chars().count() as i32);
+        buffer.delete(&mut start, &mut marker_end);
     }
     if let Some(kind) = kind {
         let prefix = match kind {
@@ -738,19 +739,17 @@ fn apply_marks(
         }
         buffer.apply_tag_by_name(&name, start, end);
     }
-    if let Some(color) = &marks.foreground {
-        if let Some(name) =
+    if let Some(color) = &marks.foreground
+        && let Some(name) =
             ensure_color_tag(buffer, ColorRole::Foreground, color, EffectiveTheme::Snow)
-        {
-            buffer.apply_tag_by_name(&name, start, end);
-        }
+    {
+        buffer.apply_tag_by_name(&name, start, end);
     }
-    if let Some(color) = &marks.highlight {
-        if let Some(name) =
+    if let Some(color) = &marks.highlight
+        && let Some(name) =
             ensure_color_tag(buffer, ColorRole::Highlight, color, EffectiveTheme::Snow)
-        {
-            buffer.apply_tag_by_name(&name, start, end);
-        }
+    {
+        buffer.apply_tag_by_name(&name, start, end);
     }
 }
 fn apply_color(buffer: &gtk::TextBuffer, role: ColorRole, value: &str) {

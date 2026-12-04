@@ -265,13 +265,12 @@ impl WritingAssistanceController {
         gtk::glib::MainContext::default().spawn_local(async move {
             match task.await {
                 Ok(mut issues) => {
-                    if let Some(cloud) = cloud {
-                        if let Ok(mut cloud_issues) = cloud
+                    if let Some(cloud) = cloud
+                        && let Ok(mut cloud_issues) = cloud
                             .check_grammar(&cloud_text, cursor, Some(&cloud_language))
                             .await
-                        {
-                            issues.append(&mut cloud_issues);
-                        }
+                    {
+                        issues.append(&mut cloud_issues);
                     }
                     controller.accept_result(generation, issues)
                 }
@@ -418,26 +417,26 @@ impl WritingAssistanceController {
         if generation == self.inner.generation.get() {
             overlay.show(&suggestions);
         }
-        if self.inner.preferences.get().cloud {
-            if let Some(cloud) = self.inner.cloud_client.borrow().clone() {
-                let controller = self.clone();
-                let overlay = overlay.clone();
-                let partial = partial.to_owned();
-                gtk::glib::MainContext::default().spawn_local(async move {
-                    if let Ok(cloud_suggestions) = cloud.predict(&text, cursor).await {
-                        if generation != controller.inner.generation.get() {
-                            return;
-                        }
-                        let mut merged = overlay.suggestions();
-                        merged.extend(
-                            cloud_suggestions
-                                .into_iter()
-                                .filter_map(|suggestion| insertion_suffix(&suggestion, &partial)),
-                        );
-                        overlay.show(&merged);
+        if self.inner.preferences.get().cloud
+            && let Some(cloud) = self.inner.cloud_client.borrow().clone()
+        {
+            let controller = self.clone();
+            let overlay = overlay.clone();
+            let partial = partial.to_owned();
+            gtk::glib::MainContext::default().spawn_local(async move {
+                if let Ok(cloud_suggestions) = cloud.predict(&text, cursor).await {
+                    if generation != controller.inner.generation.get() {
+                        return;
                     }
-                });
-            }
+                    let mut merged = overlay.suggestions();
+                    merged.extend(
+                        cloud_suggestions
+                            .into_iter()
+                            .filter_map(|suggestion| insertion_suffix(&suggestion, &partial)),
+                    );
+                    overlay.show(&merged);
+                }
+            });
         }
     }
 

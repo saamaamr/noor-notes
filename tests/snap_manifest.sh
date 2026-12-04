@@ -145,13 +145,13 @@ require_equal("parts.rust-deps.plugin", rust_deps.get("plugin"), "nil")
 require_equal(
     "parts.rust-deps.source",
     rust_deps.get("source"),
-    "https://static.rust-lang.org/dist/rust-1.87.0-x86_64-unknown-linux-gnu.tar.xz",
+    "https://static.rust-lang.org/dist/rust-1.97.1-x86_64-unknown-linux-gnu.tar.xz",
 )
 require_equal("parts.rust-deps.source-type", rust_deps.get("source-type"), "tar")
 require_equal(
     "parts.rust-deps.source-checksum",
     rust_deps.get("source-checksum"),
-    "sha256/9720bf4ffdd5e6112f8fc93a645d50bfdc64f95cb76d41561be196e1721b4b69",
+    "sha256/88f28fa9af20594179f85d6df67078dfd6fa93e2f6da5e1e9b0ac4997988ca4f",
 )
 require_equal("parts.rust-deps.prime", rust_deps.get("prime"), ["-*"])
 if "./install.sh --prefix=\"$CRAFT_PART_INSTALL/usr\" --disable-ldconfig" not in rust_deps.get("override-build", ""):

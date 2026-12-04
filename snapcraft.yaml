@@ -1,5 +1,5 @@
 name: noor-notes
-version: "1.4.1"
+version: "1.4.2"
 title: Noor Notes
 summary: Private, encrypted notes with focused editing for Linux
 description: |
@@ -60,9 +60,9 @@ apps:
 parts:
   rust-deps:
     plugin: nil
-    source: https://static.rust-lang.org/dist/rust-1.87.0-x86_64-unknown-linux-gnu.tar.xz
+    source: https://static.rust-lang.org/dist/rust-1.97.1-x86_64-unknown-linux-gnu.tar.xz
     source-type: tar
-    source-checksum: sha256/9720bf4ffdd5e6112f8fc93a645d50bfdc64f95cb76d41561be196e1721b4b69
+    source-checksum: sha256/88f28fa9af20594179f85d6df67078dfd6fa93e2f6da5e1e9b0ac4997988ca4f
     override-build: |
       ./install.sh --prefix="$CRAFT_PART_INSTALL/usr" --disable-ldconfig
     prime:

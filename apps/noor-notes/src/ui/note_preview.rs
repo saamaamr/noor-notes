@@ -408,10 +408,8 @@ impl NotePreview {
                     &mode,
                     enabled,
                 );
-                if !enabled {
-                    if let Some(id) = current.borrow().as_ref().map(|note| note.id) {
-                        on_edit_finished(id);
-                    }
+                if !enabled && let Some(id) = current.borrow().as_ref().map(|note| note.id) {
+                    on_edit_finished(id);
                 }
             });
         }
@@ -823,10 +821,10 @@ impl NotePreview {
     }
 
     fn finish_pending_edit(&self) {
-        if self.editing.get() {
-            if let Some(id) = self.current.borrow().as_ref().map(|note| note.id) {
-                (self.on_edit_finished)(id);
-            }
+        if self.editing.get()
+            && let Some(id) = self.current.borrow().as_ref().map(|note| note.id)
+        {
+            (self.on_edit_finished)(id);
         }
     }
 }

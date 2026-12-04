@@ -41,6 +41,7 @@ async fn rebuilds_are_shared_debounced_and_follow_note_lifecycle() {
 
     assert_eq!(runtime.rebuild_count(), initial_count + 1);
     assert!(runtime.suggest("private phrase", "", 3).is_empty());
+    repository.close().await;
 }
 
 #[tokio::test]
@@ -61,9 +62,10 @@ async fn valid_cached_models_load_without_rebuilding() {
         WritingAssistanceRuntime::new(repository.clone(), store.clone(), keys.clone()).await;
     first.rebuild_if_stale().await.unwrap();
 
-    let second = WritingAssistanceRuntime::new(repository, store, keys).await;
+    let second = WritingAssistanceRuntime::new(repository.clone(), store, keys).await;
     second.rebuild_if_stale().await.unwrap();
     assert_eq!(second.rebuild_count(), 0);
     assert_eq!(second.suggest("clear support", "h", 3), vec!["helps"]);
     assert!(second.cloud_client().is_none());
+    repository.close().await;
 }

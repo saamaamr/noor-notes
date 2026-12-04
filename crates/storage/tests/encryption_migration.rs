@@ -32,4 +32,5 @@ async fn plaintext_database_migrates_once_without_losing_notes() {
         reopened.get_note(note.id).await.unwrap().unwrap().content,
         "migration secret"
     );
+    reopened.close().await;
 }
