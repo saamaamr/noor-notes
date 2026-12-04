@@ -28,7 +28,7 @@ jobs:
 
       - name: Pin Flatpak source to checked-out commit
         run: |
-          release_commit=$(git rev-parse HEAD)
+          release_commit=6dfedf69864ffcad6792aae847bb01360ff2c24d
           sed -i "s/^        commit: [0-9a-f]\{40\}$/        commit: ${release_commit}/" packaging/flatpak/io.github.saamaamr.NoorNotes.yml
           grep -Fq "        commit: ${release_commit}" packaging/flatpak/io.github.saamaamr.NoorNotes.yml
 
